@@ -38,7 +38,7 @@ start_point = T1(1:3,4);
 end_point = T2(1:3,4);
 % vector velocidad en la direccion de la trayectoria
 v = (end_point-start_point);
-v = abs_linear_speed*v/norm(v); %vector normalizado en la direcci�n de la recta
+v = v_max*v/norm(v); %vector normalizado en la direcci�n de la recta
 
 % Solve inverse kinematics at first position
 % caution, the orientation in T1 is not achieved
@@ -54,13 +54,13 @@ for i=1:1000
     
    T = directkinematic(robot, q);
    J = manipulator_jacobian(robot, q);
-   J = J(1:2,:);
+   J = J(1:3,:);
    p = T(1:3,4);
    error = norm(end_point - p);
    if error < 0.01     
        break
    end
-   qd = inv(J)*v(1:2);
+   qd = inv(J)*[v(1:2);
    q = q + qd*delta_time;
    qs = [qs q];
    qds = [qds qd];

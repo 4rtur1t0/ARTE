@@ -13,7 +13,7 @@
 %
 %   See also DIRECTKINEMATIC.
 %
-%   Author: Arturo Gil. Universidad Miguel Hernández de Elche. 
+%   Author: Arturo Gil. Universidad Miguel Hernï¿½ndez de Elche. 
 %   email: arturo.gil@umh.es date:   26/04/2012
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -59,7 +59,7 @@ z0 = [0 0 1]';
 z=[];
 
 %this loop computes vectors from z0 to z_{n-1}
-for i=1:n,
+for i=1:n
     zi = R0*z0;
     
     %store the vector.
@@ -97,7 +97,7 @@ Ti=robot.T0;
 %auxiliar vector that stores the position of the ith reference system,
 %starting by the 0 reference system
 v=Ti(1:3,4); %[0 0 0]';
-for i=1:n,
+for i=1:n
     %we compute the vector joining the end effector with the reference
     %system i, starting with 0pn, that represents the end effector 
     %coordinates of the base reference system
@@ -116,7 +116,7 @@ end
 %linear and angular speed of the end effector as a function of the joint
 %speeds qp
 J=zeros(6,robot.DOF);
-for i=1:n,
+for i=1:n
     %rotational
     if robot.kind(i)=='R'
         J(:,i) =[cross(z(:,i),pn(:,i)); z(:,i)]; 

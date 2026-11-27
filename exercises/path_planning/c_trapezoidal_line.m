@@ -24,8 +24,10 @@ h2=figure; grid on, hold on
 h3=figure; grid on, hold on
 
 % initial and end target points (XYZ phi)
-tp0 = [-1.0, 1.5, 0.0, 3*pi/4]; 
-tpf = [1.2, 2.0, 0.0, pi/4];
+%tp0 = [-1.0, 1.5, 0.0, 3*pi/4]; 
+%tpf = [1.2, 2.0, 0.0, pi/4];
+tp0 = [0.5, 0.5, 0.0, pi/2]; 
+tpf = [-0.1, 0.5, 0.0, pi/2];
 
 % system requirements in absolute value (in linear speed/angular speed)
 v_max = [0.5 0.25]; %(m/s, rad/s)
